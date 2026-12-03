@@ -53,6 +53,10 @@ jobs:
           echo "release_tag=$(date +'%Y.%m.%d-%H%M')" >> $GITHUB_OUTPUT
           echo "release_date=$(date +'%Y-%m-%d %H:%M')" >> $GITHUB_OUTPUT
 
+      - name: Package kmods for future driver installs
+        run: |
+          tar -czf kmods.tar.gz -C immortalwrt_src/bin/targets/sunxi/cortexa53 kmods packages || true
+
       # Automatically publish compiled images to GitHub Releases
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -73,6 +77,7 @@ jobs:
           prerelease: false
           files: |
             immortalwrt_src/bin/targets/*/*/*
+            kmods.tar.gz
 
       # Remove heavy binaries before caching to save storage space
       - name: Clean build directory before caching
