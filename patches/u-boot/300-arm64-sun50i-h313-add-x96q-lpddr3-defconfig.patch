@@ -13,7 +13,7 @@ new file mode 100755
 index 000000000..306157b84
 --- /dev/null
 +++ b/configs/x96q_lpddr3_defconfig
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,34 @@
 +CONFIG_ARM=y
 +CONFIG_ARCH_SUNXI=y
 +CONFIG_DEFAULT_DEVICE_TREE="allwinner/sun50i-h313-x96q-lpddr3"
@@ -41,6 +41,7 @@ index 000000000..306157b84
 +CONFIG_PHY_REALTEK=y
 +CONFIG_SUN8I_EMAC=y
 +CONFIG_I2C3_ENABLE=y
++CONFIG_SUNXI_NO_PMIC=y
 +CONFIG_USB_EHCI_HCD=y
 +CONFIG_USB_OHCI_HCD=y
 +CONFIG_USB_MUSB_GADGET=y
