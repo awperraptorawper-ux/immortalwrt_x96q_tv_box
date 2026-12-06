@@ -10,7 +10,7 @@ Signed-off-by: The-going <48602507+The-going@users.noreply.github.com>
 ---
  arch/arm64/boot/dts/allwinner/Makefile                    |   1 +
  arch/arm64/boot/dts/allwinner/sun50i-h313-cpu-opp.dtsi    |  92 +++
- arch/arm64/boot/dts/allwinner/sun50i-h313-x96q-lpddr3.dts | 296 ++++++++++
+ arch/arm64/boot/dts/allwinner/sun50i-h313-x96q-lpddr3.dts | 295 ++++++++++
  3 files changed, 398 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
@@ -128,7 +128,7 @@ new file mode 100644
 index 000000000000..111111111111
 --- /dev/null
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h313-x96q-lpddr3.dts
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,295 @@
 +// SPDX-License-Identifier: (GPL-2.0+ or MIT)
 +/*
 + * Author: piotr.oniszczuk@gmail.com
