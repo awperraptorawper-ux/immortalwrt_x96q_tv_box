@@ -4,16 +4,16 @@ Date: Wed, 13 May 2026 16:40:00 +0300
 Subject: [PATCH] sunxi: u-boot: add X96Q LPDDR3 defconfig and dts for sun50i-h313
 
 This patch introduces the defconfig, dts file, and Makefile entry 
-required to support the X96Q TV Box (Allwinner H313) with LPDDR3 memory.
+required to support the X96Q TV Box (Allwinner H313) with LPDDR3 memory (no AXP PMIC).
 
 Origin: https://github.com/sicXnull/armbian-build
-Backported-from: https://github.com/sicXnull/armbian-build/blob/main/patch/u-boot/u-boot-sunxi/board_x96q/arm64-sun50i-h313-add-x96q-lpddr3-defconfig.patch
 ---
 diff --git a/configs/x96q_lpddr3_defconfig b/configs/x96q_lpddr3_defconfig
-+ new file mode 100755
-+ index 000000000..306157b84
+new file mode 100755
+index 000000000..306157b84
+--- /dev/null
 +++ b/configs/x96q_lpddr3_defconfig
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,33 @@
 +CONFIG_ARM=y
 +CONFIG_ARCH_SUNXI=y
 +CONFIG_DEFAULT_DEVICE_TREE="allwinner/sun50i-h313-x96q-lpddr3"
@@ -41,7 +41,6 @@ diff --git a/configs/x96q_lpddr3_defconfig b/configs/x96q_lpddr3_defconfig
 +CONFIG_PHY_REALTEK=y
 +CONFIG_SUN8I_EMAC=y
 +CONFIG_I2C3_ENABLE=y
-+CONFIG_AXP313_POWER=y
 +CONFIG_USB_EHCI_HCD=y
 +CONFIG_USB_OHCI_HCD=y
 +CONFIG_USB_MUSB_GADGET=y
@@ -53,7 +52,7 @@ new file mode 100644
 index 000000000..306157b84
 --- /dev/null
 +++ b/dts/upstream/src/arm64/allwinner/sun50i-h313-x96q-lpddr3.dts
-@@ -0,0 +1,191 @@
+@@ -0,0 +1,173 @@
 +// SPDX-License-Identifier: (GPL-2.0+ or MIT)
 +/*
 + * Author: piotr.oniszczuk@gmail.com
@@ -96,11 +95,34 @@ index 000000000..306157b84
 +	};
 +
 +	reg_vcc5v: vcc5v {
-+		/* board wide 5V supply directly from the USB-C socket */
 +		compatible = "regulator-fixed";
 +		regulator-name = "vcc-5v";
 +		regulator-min-microvolt = <5000000>;
 +		regulator-max-microvolt = <5000000>;
++		regulator-always-on;
++	};
++
++	reg_dcdc2: dcdc2 {
++		compatible = "regulator-fixed";
++		regulator-name = "vdd-gpu-sys";
++		regulator-min-microvolt = <1160000>;
++		regulator-max-microvolt = <1160000>;
++		regulator-always-on;
++	};
++
++	reg_aldo1: ldo1 {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc-sys";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++		regulator-always-on;
++	};
++
++	reg_dldo2: ldo2 {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc3v3-ext";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
 +		regulator-always-on;
 +	};
 +
@@ -120,7 +142,6 @@ index 000000000..306157b84
 +		clocks = <&rtc CLK_OSC32K_FANOUT>;
 +		clock-names = "ext_clock";
 +		pinctrl-names = "default";
-+		//pinctrl-0 = <&clk_losc>; /* PG10 with MUX3 set */ - not implemented yet in uboot
 +	};
 +};
 +
@@ -194,50 +215,7 @@ index 000000000..306157b84
 +};
 +
 +&r_i2c {
-+	status = "okay";
-+
-+	axp313a: pmic@36 {
-+		compatible = "x-powers,axp313a";
-+		reg = <0x36>;
-+		wakeup-source;
-+
-+		regulators {
-+			reg_dcdc1: dcdc1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1160000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-cpu";
-+			};
-+
-+			reg_dcdc2: dcdc2 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1160000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-gpu-sys";
-+			};
-+
-+			reg_dcdc3: dcdc3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1200000>;
-+				regulator-max-microvolt = <1200000>;
-+				regulator-name = "vdd-dram";
-+			};
-+
-+			reg_aldo1: ldo1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-sys";
-+			};
-+
-+			reg_dldo2: ldo2 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc3v3-ext";
-+			};
-+		};
-+	};
++	status = "disabled";
 +};
 +
 +&uart0 {
