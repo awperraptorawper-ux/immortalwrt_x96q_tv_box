@@ -39,4 +39,4 @@ rm -f target/linux/sunxi/patches-6.12/910-arm64-dts-allwinner-h5-add-more-cpu-op
 cp $CUR_DIR/patches/kernel/* target/linux/sunxi/patches-6.12/
 cp $CUR_DIR/patches/u-boot/* package/boot/uboot-sunxi/patches/
 make package/boot/uboot-sunxi/clean
-make -j$(nproc) > build.log 2>&1 || { tail -n 60 build.log; exit 1; }
+make -j$(nproc) > build.log 2>&1 || { make package/boot/uboot-sunxi/compile -j1 V=s; exit 1; }
