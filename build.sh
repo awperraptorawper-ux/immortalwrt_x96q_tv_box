@@ -38,4 +38,6 @@ cp $CUR_DIR/configs/kernel_h313_6.12.config target/linux/sunxi/config-6.12
 rm -f target/linux/sunxi/patches-6.12/910-arm64-dts-allwinner-h5-add-more-cpu-operating-points-.patch
 cp $CUR_DIR/patches/kernel/* target/linux/sunxi/patches-6.12/
 cp $CUR_DIR/patches/u-boot/* package/boot/uboot-sunxi/patches/
+make package/boot/uboot-sunxi/clean
+make package/boot/uboot-sunxi/compile -j1 V=s
 make -j$(nproc)
