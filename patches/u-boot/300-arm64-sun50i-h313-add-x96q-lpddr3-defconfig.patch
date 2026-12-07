@@ -53,7 +53,7 @@ new file mode 100644
 index 000000000..306157b84
 --- /dev/null
 +++ b/dts/upstream/src/arm64/allwinner/sun50i-h313-x96q-lpddr3.dts
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,170 @@
 +// SPDX-License-Identifier: (GPL-2.0+ or MIT)
 +/*
 + * Author: piotr.oniszczuk@gmail.com
