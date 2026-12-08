@@ -2,7 +2,7 @@ name: Build and Release ImmortalWrt
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, axp313a-rtl8xxxu ]
   workflow_dispatch:
 
 # Force using Node.js 24 to get rid of deprecation warnings
@@ -50,36 +50,30 @@ jobs:
       - name: Generate Release Tag
         id: tag
         run: |
-          echo "release_tag=$(date +'%Y.%m.%d-%H%M')" >> $GITHUB_OUTPUT
+          echo "release_tag=$(date +'%Y.%m.%d-%H%M')-${{ github.ref_name }}" >> $GITHUB_OUTPUT
           echo "release_date=$(date +'%Y-%m-%d %H:%M')" >> $GITHUB_OUTPUT
 
-      - name: Package kmods for future driver installs
-        run: |
-          tar -czf kmods.tar.gz -C immortalwrt_src/bin/targets/sunxi/cortexa53 kmods packages || true
-
-      # Automatically publish compiled images to GitHub Releases
+      # Automatically publish compiled images and kmod.tar.gz to GitHub Releases
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.release_tag }}
-          name: ImmortalWrt Build - ${{ steps.tag.outputs.release_date }}
+          name: ImmortalWrt Build (${{ github.ref_name }}) - ${{ steps.tag.outputs.release_date }}
           body: |
-            Automated ImmortalWrt build for X96Q TV-Box LPDDR3.
+            Automated ImmortalWrt build for X96Q TV-Box LPDDR3 (`${{ github.ref_name }}`).
             
             ### ℹ️ System Information
             - **Base version:** ImmortalWrt 25.12 (Target commit: `bce0a385ed95e93bc86bd6ff3e5ec5fb25293454`)
             - **Default IP address:** `192.168.1.1`
-            - **Boot method:** Runs from a USB flash drive (SD card)
-            
-            ### ⚠️ Known Issues
-            - Wi-Fi is currently **not working** in this build.
+            - **Included USB Wi-Fi Drivers:** `rtl8xxxu`, `rtl8192eu`, `rtl8192cu`, `rt2800-usb`, `mt7601u`, `mt76x2u`, `carl9170`
+            - **Boot method:** Runs from a USB flash drive / microSD card
           draft: false
           prerelease: false
           files: |
-            immortalwrt_src/bin/targets/*/*/*
-            kmods.tar.gz
+            immortalwrt_src/bin/targets/*/*/*.img.gz
+            release_output/kmod.tar.gz
 
       # Remove heavy binaries before caching to save storage space
       - name: Clean build directory before caching
         run: |
-          sudo rm -rf immortalwrt_src/bin/targets/
+          sudo rm -rf immortalwrt_src/bin/targets/ release_output/
