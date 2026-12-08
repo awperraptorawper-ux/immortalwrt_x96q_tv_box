@@ -39,3 +39,10 @@ rm -f target/linux/sunxi/patches-6.12/910-arm64-dts-allwinner-h5-add-more-cpu-op
 cp $CUR_DIR/patches/kernel/* target/linux/sunxi/patches-6.12/
 cp $CUR_DIR/patches/u-boot/* package/boot/uboot-sunxi/patches/
 make -j$(nproc)
+
+# Package compiled kernel modules into kmod.tar.gz in the root directory
+mkdir -p "$CUR_DIR/release_output"
+cp bin/targets/sunxi/cortexa53/*.img.gz "$CUR_DIR/release_output/" 2>/dev/null || true
+if [ -d "bin/targets/sunxi/cortexa53/packages" ]; then
+    tar -czf "$CUR_DIR/release_output/kmod.tar.gz" -C bin/targets/sunxi/cortexa53/packages .
+fi
